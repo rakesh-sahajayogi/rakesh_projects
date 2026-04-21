@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery Price Comparison – Aldi · Coles · Woolworths</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🛒 Grocery Price Comparison</h1>
+      <p class="subtitle">Find the cheapest prices across Aldi, Coles &amp; Woolworths</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Search + filter bar -->
+    <section class="controls">
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for a product (e.g. milk, bread, eggs…)"
+          autocomplete="off"
+        />
+        <button id="clearBtn" class="clear-btn" title="Clear search">✕</button>
+      </div>
+      <div class="filter-wrap">
+        <label for="categoryFilter">Category:</label>
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+        </select>
+        <label for="sortFilter">Sort by:</label>
+        <select id="sortFilter">
+          <option value="name">Name</option>
+          <option value="min-price">Cheapest price</option>
+          <option value="savings">Best savings</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Store legend -->
+    <section class="store-legend">
+      <span class="badge aldi">Aldi</span>
+      <span class="badge coles">Coles</span>
+      <span class="badge woolies">Woolworths</span>
+      <span class="badge best">Lowest price</span>
+    </section>
+
+    <!-- Summary stats -->
+    <section class="summary" id="summary"></section>
+
+    <!-- Results grid -->
+    <section class="results" id="results"></section>
+
+    <!-- No results message -->
+    <div class="no-results hidden" id="noResults">
+      <p>No products found for "<span id="noResultsTerm"></span>".</p>
+      <p>Try a different search term or browse all categories.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Prices are indicative and updated periodically. Always verify in-store or on the retailer's website.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
