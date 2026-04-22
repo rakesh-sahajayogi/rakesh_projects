@@ -64,6 +64,8 @@
     drawerClose.addEventListener('click', closeDrawer);
     clearListBtn.addEventListener('click', () => { list = {}; saveList(); renderList(); render(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+    // Single persistent delegated listener — attached once, never removed
+    resultsEl.addEventListener('click', onCardClick);
     render();
     renderListBar();
   }
@@ -195,13 +197,9 @@
     }
     noResultsEl.classList.add('hidden');
     resultsEl.innerHTML = products.map(renderCard).join('');
-    attachCardListeners();
   }
 
-  // ── Card event delegation ──────────────────────────────────────────
-  function attachCardListeners() {
-    resultsEl.addEventListener('click', onCardClick, { once: true });
-  }
+  // ── Card event delegation (single persistent listener) ────────────
   function onCardClick(e) {
     const addBtn = e.target.closest('.add-btn');
     const qtyBtn = e.target.closest('.qty-btn');
@@ -216,9 +214,6 @@
       list[id] = Math.max(0, (list[id] || 0) + delta);
       if (list[id] === 0) delete list[id];
       saveList(); renderListBar(); renderList(); render();
-    } else {
-      // re-attach for next click (once:true consumed)
-      attachCardListeners();
     }
   }
 
