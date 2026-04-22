@@ -54,15 +54,44 @@
     <!-- Results grid -->
     <section class="results" id="results"></section>
 
-    <!-- No results message -->
+    <!-- No results -->
     <div class="no-results hidden" id="noResults">
       <p>No products found for "<span id="noResultsTerm"></span>".</p>
       <p>Try a different search term or browse all categories.</p>
     </div>
   </main>
 
+  <!-- ── My List sticky bar ───────────────────────────────────────── -->
+  <div class="list-bar hidden" id="listBar">
+    <button class="list-bar-btn" id="listBarBtn">
+      <span class="list-bar-icon">🛍️</span>
+      <span id="listBarLabel">My List (0)</span>
+      <span class="list-bar-arrow" id="listBarArrow">▲</span>
+    </button>
+  </div>
+
+  <!-- ── My List drawer ───────────────────────────────────────────── -->
+  <div class="list-overlay hidden" id="listOverlay"></div>
+  <aside class="list-drawer hidden" id="listDrawer">
+    <div class="drawer-header">
+      <h2>🛍️ My List</h2>
+      <div class="drawer-header-actions">
+        <button class="btn-text" id="clearListBtn">Clear all</button>
+        <button class="drawer-close" id="drawerClose">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <!-- store totals + recommendation -->
+    </div>
+  </aside>
+
   <footer>
-    <p>Prices are indicative and updated periodically. Always verify in-store or on the retailer's website.</p>
+    <p>Prices are indicative and updated automatically every Wednesday &amp; Saturday morning. Always verify in-store.</p>
   </footer>
 
   <script src="data.js"></script>

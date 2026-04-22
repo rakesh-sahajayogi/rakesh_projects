@@ -1,0 +1,46 @@
+name: Scrape Grocery Prices
+
+on:
+  schedule:
+    # 6 am AEST (UTC+10) = 20:00 UTC the previous day
+    # Runs Wed 6am and Sat 6am Sydney time
+    # During AEDT (Oct–Apr, UTC+11) this fires at 7am — still fine
+    - cron: '0 20 * * 1'   # Wednesday 6am AEST
+    - cron: '0 20 * * 4'   # Saturday  6am AEST
+  workflow_dispatch:        # allow manual trigger from GitHub Actions UI
+
+jobs:
+  scrape:
+    name: Update grocery prices
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # needed to commit data.js back to the repo
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: claude/grocery-price-comparison-xBXNg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scraper/requirements.txt
+
+      - name: Run scraper
+        run: python scraper/scrape.py
+
+      - name: Commit & push updated prices
+        run: |
+          git config user.name  "prices-bot"
+          git config user.email "prices-bot@users.noreply.github.com"
+          git add grocery-compare/data.js
+          # Only commit if data.js actually changed
+          git diff --cached --quiet && echo "No price changes." || \
+            git commit -m "chore: update grocery prices $(date +'%Y-%m-%d %H:%M AEST')"
+          git push origin claude/grocery-price-comparison-xBXNg
